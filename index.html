@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนการจัดการเรียนรู้ดิจิทัล: สนุกกับประโยคถูกกระทำ (Mastering the Passive Voice)</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- MathJax -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- SweetAlert2 (Popup สวยๆ) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6, .font-prompt { font-family: 'Prompt', sans-serif; }
+        .math-display { overflow-x: auto; overflow-y: hidden; }
+        
+        /* 🌈 Dancing Rainbow Animations 🌈 */
+        @keyframes rainbow-dash {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @keyframes disco-flash {
+            0%, 100% { opacity: 1; transform: scale(1); filter: hue-rotate(0deg); }
+            50% { opacity: 0.8; transform: scale(1.1); filter: hue-rotate(180deg); text-shadow: 0 0 20px currentColor; }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(15deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(15deg); opacity: 0; }
+        }
+
+        .bg-rainbow-dance {
+            background: linear-gradient(90deg, #ff0000, #ff8000, #ffff00, #00ff00, #00ffff, #0000ff, #8000ff, #ff0080, #ff0000);
+            background-size: 200% auto;
+            animation: rainbow-dash 1.5s linear infinite;
+        }
+
+        .text-rainbow-dance {
+            background: linear-gradient(90deg, #ff0000, #ff8000, #ffff00, #00ff00, #00ffff, #0000ff, #8000ff, #ff0080, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow-dash 1.5s linear infinite;
+        }
+
+        .icon-dance {
+            display: inline-block;
+            animation: disco-flash 0.6s ease-in-out infinite;
+        }
+
+        /* Rainbow Rain Container */
+        #rainbow-rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .rainbow-drop {
+            position: absolute;
+            top: -50px;
+            width: 4px;
+            border-radius: 5px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-20">
+
+    <!-- Rainbow Rain Container -->
+    <div id="rainbow-rain-container"></div>
+
+    <!-- Animated Top Border -->
+    <div class="bg-rainbow-dance h-3 w-full"></div>
+
+    <!-- Navbar: Dancing Rainbow Theme -->
+    <nav class="bg-rainbow-dance text-white p-4 shadow-lg sticky top-0 z-50 border-b-4 border-yellow-300">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <i class="fa-solid fa-language text-5xl text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.8)] icon-dance"></i>
+                <div>
+                    <span class="font-bold text-xl font-prompt block leading-tight tracking-wide drop-shadow-md">Digital Lesson Plan <i class="fa-solid fa-star text-yellow-300 icon-dance text-sm"></i></span>
+                    <span class="text-sm text-white drop-shadow-sm font-bold tracking-widest uppercase">✨ Communicative & Task-Based ✨</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto max-w-5xl p-4 md:p-8 my-6 bg-white/95 backdrop-blur-sm shadow-2xl rounded-2xl border-4 border-purple-200 relative z-10">
+        
+        <!-- Header: School & Teacher Info -->
+        <header class="border-b-4 border-indigo-100 pb-6 mb-8 relative">
+            <div class="absolute bottom-[-4px] left-0 w-full h-1 bg-rainbow-dance rounded-full"></div>
+            <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+                <div class="flex-1">
+                    <h5 class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-pink-500 font-bold uppercase tracking-wide text-sm mb-1 icon-dance">กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ</h5>
+                    <h1 class="text-4xl md:text-5xl font-extrabold font-prompt text-rainbow-dance drop-shadow-sm mb-2">โรงเรียนห้องสอนศึกษาในพระอุปถัมภ์ฯ</h1>
+                    <div class="mt-4 space-y-1">
+                        <h2 class="text-3xl font-bold text-gray-800 border-l-8 border-yellow-400 pl-3">เรื่อง ประโยคกรรมวาจก (Passive Voice)</h2>
+                        <h3 class="text-xl text-purple-600 font-medium pl-3">(Mastering the Passive Voice in Real-Life Contexts)</h3>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-red-50 via-orange-50 to-yellow-50 p-5 rounded-2xl border-2 border-orange-200 min-w-[280px] shadow-xl transform hover:scale-105 transition-transform">
+                    <div class="flex items-center gap-3 mb-3 border-b-2 border-orange-200 pb-3">
+                        <div class="bg-rainbow-dance text-white w-10 h-10 rounded-full flex items-center justify-center shadow-inner text-xl icon-dance"><i class="fa-solid fa-user-tie"></i></div>
+                        <div>
+                            <p class="text-xs text-orange-600 font-bold uppercase tracking-wider">ครูผู้สอน</p>
+                            <p class="font-bold text-orange-900 text-lg">นายธรรมธัช ธรรมราช</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm text-gray-800 font-medium">
+                        <p class="flex justify-between items-center"><span class="bg-orange-100 p-1 rounded"><i class="fa-solid fa-book w-5 text-center text-orange-500"></i> วิชา:</span> <span class="font-bold text-orange-700">ภาษาอังกฤษพื้นฐาน</span></p>
+                        <p class="flex justify-between items-center"><span class="bg-orange-100 p-1 rounded"><i class="fa-solid fa-layer-group w-5 text-center text-orange-500"></i> ชั้น:</span> <span class="font-bold text-orange-700">มัธยมศึกษาปีที่ 5</span></p>
+                        <p class="flex justify-between items-center"><span class="bg-orange-100 p-1 rounded"><i class="fa-solid fa-calendar-alt w-5 text-center text-orange-500"></i> ภาคเรียน:</span> <span class="font-bold text-orange-700">ภาคเรียนที่ 2</span></p>
+                        <p class="flex justify-between items-center"><span class="bg-orange-100 p-1 rounded"><i class="fa-regular fa-clock w-5 text-center text-orange-500"></i> เวลา:</span> <span class="font-bold text-orange-700">3 คาบ (150 นาที)</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Innovation Link & Download Button -->
+            <div class="mt-8 p-6 bg-rainbow-dance rounded-2xl text-white shadow-[0_10px_30px_rgba(255,0,255,0.3)] flex flex-col md:flex-row items-center justify-between gap-6 border-4 border-white">
+                <div class="flex items-center gap-4">
+                    <div class="bg-white p-4 rounded-full shadow-inner icon-dance">
+                        <i class="fa-solid fa-gamepad text-4xl text-rainbow-dance"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-2xl font-prompt drop-shadow-md text-white">สื่อการสอนนวัตกรรม (Gamified Platform)</h3>
+                        <p class="text-white font-bold tracking-wide text-lg drop-shadow">"Grammar Detective" - The Breaking News Escape Room</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                    <!-- Download Button -->
+                    <a href="#" target="_blank" class="bg-white/30 border-2 border-white text-white px-6 py-3 rounded-full font-bold hover:bg-white hover:text-purple-600 transition shadow-lg flex items-center justify-center text-base backdrop-blur-sm whitespace-nowrap">
+                        <i class="fa-brands fa-google-drive mr-2 text-xl"></i> ดาวน์โหลดแผนฯ
+                    </a>
+                    
+                    <!-- Open App Button -->
+                    <a href="#" target="_blank" class="bg-white text-rainbow-dance px-8 py-3 rounded-full font-black hover:bg-gray-100 transition shadow-[0_0_20px_rgba(255,255,255,0.8)] transform hover:scale-110 flex items-center justify-center whitespace-nowrap text-lg">
+                        <i class="fa-solid fa-rocket mr-2 icon-dance"></i> เปิดใช้งานเกม
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Info & Standards -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Learning Outcomes -->
+                <div class="bg-gradient-to-br from-pink-50 to-rose-100 p-6 rounded-2xl border-l-8 border-pink-500 shadow-lg relative overflow-hidden">
+                    <i class="fa-solid fa-scroll absolute -right-4 -bottom-4 text-7xl text-pink-200 opacity-50"></i>
+                    <h3 class="font-bold text-xl text-pink-800 mb-3 font-prompt">
+                        <i class="fa-solid fa-bullseye mr-2 text-pink-500 icon-dance"></i> ผลการเรียนรู้
+                    </h3>
+                    <p class="text-base text-gray-800 leading-relaxed text-justify font-medium relative z-10">
+                        "วิเคราะห์โครงสร้างประโยค Active และ Passive Voice สามารถแปลงรูปแบบประโยคไปมาได้อย่างคล่องแคล่ว และ<b class="text-pink-600 bg-pink-100 px-1 rounded">นำโครงสร้าง Passive Voice ไปประยุกต์ใช้ในการสื่อสารเพื่อเล่าข่าวสาร เหตุการณ์สำคัญ หรือบรรยายกระบวนการในชีวิตประจำวันได้อย่างถูกต้องเหมาะสม</b>"
+                    </p>
+                </div>
+
+                <!-- Concept & Equations -->
+                <div class="bg-white p-6 rounded-2xl border-4 border-purple-100 shadow-lg">
+                    <h3 class="font-bold text-xl text-gray-800 mb-4 font-prompt flex items-center">
+                        <i class="fa-solid fa-spell-check text-purple-500 mr-2 icon-dance"></i> โครงสร้างไวยากรณ์หลัก
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-gray-50 to-gray-100 p-4 rounded-xl text-center border-2 border-gray-200 shadow-sm">
+                            <span class="text-sm font-bold text-gray-600 block mb-2">ประโยคประธานกระทำ (Active Voice)</span>
+                            <div class="math-display font-bold text-lg text-blue-600">$$ \text{Subject} + \text{Verb} + \text{Object} $$</div>
+                        </div>
+                        <div class="bg-rainbow-dance p-[3px] rounded-xl shadow-md">
+                            <div class="bg-white p-4 rounded-lg text-center h-full">
+                                <span class="text-sm text-rainbow-dance block mb-2 font-extrabold uppercase tracking-wide icon-dance">ประโยคประธานถูกกระทำ (Passive Voice)</span>
+                                <div class="math-display text-base font-bold text-purple-700">
+                                    $$ \text{Object} + \text{Verb to be} + \text{V}_3 + (\text{by Subject}) $$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Objectives -->
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-100 p-6 rounded-2xl border-4 border-blue-200 shadow-lg relative overflow-hidden">
+                    <i class="fa-solid fa-ranking-star absolute -right-2 -bottom-2 text-8xl text-blue-200 opacity-40"></i>
+                    <h3 class="font-bold text-xl text-blue-900 mb-4 font-prompt relative z-10">
+                        <i class="fa-solid fa-star text-yellow-400 mr-2 icon-dance text-2xl drop-shadow"></i> จุดประสงค์ (KPA)
+                    </h3>
+                    <ul class="space-y-4 text-base relative z-10 font-medium">
+                        <li class="flex gap-3 items-start bg-white/60 p-2 rounded-lg backdrop-blur-sm">
+                            <span class="bg-gradient-to-br from-blue-400 to-blue-600 text-white px-3 py-1 rounded-lg font-black shadow-md mt-1">K</span>
+                            <span class="text-gray-800">นักเรียนสามารถอธิบายหลักการเปลี่ยนประโยค Active ให้เป็น Passive Voice ใน Tense พื้นฐานได้อย่างถูกต้อง</span>
+                        </li>
+                        <li class="flex gap-3 items-start bg-white/60 p-2 rounded-lg backdrop-blur-sm">
+                            <span class="bg-gradient-to-br from-green-400 to-green-600 text-white px-3 py-1 rounded-lg font-black shadow-md mt-1">P</span>
+                            <span class="text-gray-800">นักเรียนสามารถเขียนและพูดนำเสนอข่าวหรือเหตุการณ์โดยใช้โครงสร้าง Passive Voice ผ่านกิจกรรมสถานการณ์จำลอง (Role-play)</span>
+                        </li>
+                        <li class="flex gap-3 items-start bg-white/60 p-2 rounded-lg backdrop-blur-sm">
+                            <span class="bg-gradient-to-br from-pink-400 to-pink-600 text-white px-3 py-1 rounded-lg font-black shadow-md mt-1">A</span>
+                            <span class="text-gray-800">นักเรียนมีความกล้าแสดงออก สนุกกับการเรียนภาษาอังกฤษ และทำงานร่วมกับผู้อื่นได้อย่างมีประสิทธิภาพ</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column: Learning Process (Rainbow Timeline) -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl border-4 border-indigo-100 shadow-2xl overflow-hidden">
+                    <div class="bg-rainbow-dance p-5 border-b border-gray-200 flex justify-between items-center text-white">
+                        <h3 class="font-black text-2xl font-prompt drop-shadow-md">
+                            <i class="fa-solid fa-people-group mr-2 icon-dance"></i> กิจกรรมการเรียนรู้ (PPP & Task-Based Learning)
+                        </h3>
+                    </div>
+
+                    <div class="p-8 space-y-8 relative">
+                        <!-- Timeline Line -->
+                        <div class="absolute left-[40px] top-10 bottom-10 w-2 bg-gradient-to-b from-red-500 via-yellow-500 via-green-500 to-purple-500 rounded-full opacity-30"></div>
+                        
+                        <!-- Step 1 (Red) -->
+                        <div class="relative pl-12">
+                            <div class="absolute -left-1 top-0 bg-gradient-to-br from-red-500 to-pink-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl shadow-[0_0_15px_rgba(239,68,68,0.6)] icon-dance border-4 border-white z-10">1</div>
+                            <div class="bg-red-50 rounded-xl p-5 border-2 border-red-100 shadow-sm hover:shadow-md transition">
+                                <h4 class="font-bold text-red-800 font-prompt text-xl mb-2 flex items-center justify-between">
+                                    <span>ขั้นนำเข้าสู่บทเรียน (Warm-up)</span>
+                                    <span class="text-xs bg-red-600 text-white px-3 py-1 rounded-full font-bold tracking-widest shadow-inner"><i class="fa-regular fa-clock mr-1"></i> 15 นาที</span>
+                                </h4>
+                                <div class="mt-2 text-gray-700 text-base space-y-3 font-medium">
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-bolt text-yellow-500 mt-1"></i> <span><b>Hook:</b> ครูเปิดคลิปวิดีโอข่าวสั้นๆ (Breaking News) เกี่ยวกับเหตุการณ์ปล้นธนาคารหรือของมีค่าหายไป เช่น "The Mona Lisa was stolen!"</span></p>
+                                    
+                                    <div class="bg-white border-2 border-red-200 rounded-xl p-4 shadow-inner">
+                                        <p class="text-sm font-bold text-red-600 mb-3 uppercase tracking-wide"><i class="fa-solid fa-tv mr-2 icon-dance"></i>สื่อประกอบ: Why is the Mona Lisa so famous? (TED-Ed)</p>
+                                        <div class="relative w-full aspect-video rounded-lg overflow-hidden shadow-lg bg-black border-4 border-gray-800">
+                                            <iframe 
+                                                src="https://www.youtube.com/embed/Uqqb-KkOgs8?rel=0" 
+                                                class="absolute top-0 left-0 w-full h-full border-0" 
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                referrerpolicy="strict-origin-when-cross-origin"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                    </div>
+                                    
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-brain text-pink-500 mt-1"></i> <span><b>Brainstorming:</b> ครูชวนนักเรียนตั้งข้อสังเกตพาดหัวข่าว "ใครเป็นคนทำ?" (Who did it?) และ "ทำไมข่าวถึงไม่บอกว่าใครเป็นคนขโมย แต่เน้นไปที่ของที่หายไป?"</span></p>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-link text-purple-500 mt-1"></i> <span><b>Transition:</b> โยงเข้าสู่บริบทว่าในชีวิตจริง บางครั้งเราไม่รู้ว่าใครทำ หรือ 'สิ่งที่ถูกกระทำ' มีความสำคัญกว่า จึงต้องใช้ Passive Voice</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 (Orange) -->
+                        <div class="relative pl-12">
+                            <div class="absolute -left-1 top-0 bg-gradient-to-br from-orange-500 to-amber-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl shadow-[0_0_15px_rgba(249,115,22,0.6)] icon-dance border-4 border-white z-10">2</div>
+                            <div class="bg-orange-50 rounded-xl p-5 border-2 border-orange-100 shadow-sm hover:shadow-md transition">
+                                <h4 class="font-bold text-orange-800 font-prompt text-xl mb-2 flex items-center justify-between">
+                                    <span>ขั้นนำเสนอเนื้อหา (Presentation)</span>
+                                    <span class="text-xs bg-orange-600 text-white px-3 py-1 rounded-full font-bold tracking-widest shadow-inner"><i class="fa-regular fa-clock mr-1"></i> 30 นาที</span>
+                                </h4>
+                                <div class="mt-2 text-gray-700 text-base space-y-3 font-medium">
+                                    <span class="inline-block bg-gradient-to-r from-orange-400 to-yellow-400 text-white px-4 py-1.5 rounded-lg font-bold mb-2 shadow-md uppercase tracking-wide text-sm"><i class="fa-solid fa-magnifying-glass mr-2"></i> Inductive Grammar: The Grammar Detective</span>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-search text-orange-500 mt-1"></i> <span><b>Discovery:</b> ครูแจกบทความข่าวสั้นๆ ให้นักเรียนช่วยกันไฮไลท์ประโยคที่มี Verb to be + V.3</span></p>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-sitemap text-amber-600 mt-1"></i> <span><b>Form Analysis:</b> ครูและนักเรียนร่วมกันถอดโครงสร้าง (Form) โดยใช้ลูกศรโยงให้เห็นการสลับตำแหน่งระหว่าง Subject และ Object จาก Active ไปเป็น Passive</span></p>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-check-double text-green-500 mt-1"></i> <span><b>Concept Check:</b> ครูยกประโยคตัวอย่างให้นักเรียนช่วยกันเปลี่ยนโครงสร้างพร้อมกัน เช่น "A dog bit the man." -> "The man was bitten by a dog."</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 (Yellow/Gold) -->
+                        <div class="relative pl-12">
+                            <div class="absolute -left-1 top-0 bg-gradient-to-br from-yellow-400 to-yellow-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl shadow-[0_0_15px_rgba(234,179,8,0.6)] icon-dance border-4 border-white z-10">3</div>
+                            <div class="bg-yellow-50 rounded-xl p-5 border-2 border-yellow-200 shadow-sm hover:shadow-md transition">
+                                <h4 class="font-bold text-yellow-800 font-prompt text-xl mb-2 flex items-center justify-between">
+                                    <span>ขั้นฝึกปฏิบัติ (Practice)</span>
+                                    <span class="text-xs bg-yellow-500 text-white px-3 py-1 rounded-full font-bold tracking-widest shadow-inner"><i class="fa-regular fa-clock mr-1"></i> 40 นาที</span>
+                                </h4>
+                                <div class="mt-2 text-gray-700 text-base space-y-3 font-medium">
+                                    <span class="inline-block bg-gradient-to-r from-yellow-400 to-amber-500 text-white px-4 py-1.5 rounded-lg font-bold mb-2 shadow-md uppercase tracking-wide text-sm icon-dance"><i class="fa-solid fa-gamepad mr-2"></i> Gamified Practice: Passive Voice Escape Room</span>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-users text-blue-500 mt-1"></i> <span><b>Team Up:</b> แบ่งกลุ่มนักเรียนกลุ่มละ 4-5 คน เข้าใช้งาน Web App "Grammar Detective"</span></p>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-key text-yellow-600 mt-1"></i> <span><b>Mission:</b> แต่ละกลุ่มต้องช่วยกันเรียงประโยค (Unscramble) และเปลี่ยนประโยค Active เป็น Passive เพื่อไขรหัสปลดล็อกตู้เซฟทีละด่าน (ผ่าน iPad หรือสมาร์ทโฟนของกลุ่ม)</span></p>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-hands-helping text-teal-500 mt-1"></i> <span><b>Scaffolding:</b> ครูเดินดูรอบห้อง คอยให้คำแนะนำเมื่อนักเรียนสับสนเรื่องการผัน Verb to be ตาม Tense ต่างๆ</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 (Green) -->
+                        <div class="relative pl-12">
+                            <div class="absolute -left-1 top-0 bg-gradient-to-br from-green-400 to-emerald-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl shadow-[0_0_15px_rgba(34,197,94,0.6)] icon-dance border-4 border-white z-10">4</div>
+                            <div class="bg-green-50 rounded-xl p-5 border-2 border-green-200 shadow-sm hover:shadow-md transition">
+                                <h4 class="font-bold text-green-800 font-prompt text-xl mb-2 flex items-center justify-between">
+                                    <span>ขั้นสร้างสรรค์ผลงาน (Production)</span>
+                                    <span class="text-xs bg-green-600 text-white px-3 py-1 rounded-full font-bold tracking-widest shadow-inner"><i class="fa-regular fa-clock mr-1"></i> 45 นาที</span>
+                                </h4>
+                                <div class="mt-2 text-gray-700 text-base space-y-3 font-medium">
+                                    <span class="inline-block bg-gradient-to-r from-green-400 to-teal-500 text-white px-4 py-1.5 rounded-lg font-bold mb-2 shadow-md uppercase tracking-wide text-sm"><i class="fa-solid fa-microphone-lines mr-2"></i> Task-Based Output: Breaking News Live!</span>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-masks-theater text-purple-500 mt-1"></i> <span><b>Role-play:</b> นักเรียนแต่ละกลุ่มได้รับ 'สถานการณ์จำลอง' แบบสุ่ม (เช่น จานบินตก, สัตว์ประหลาดบุกเมือง, เพชรหาย) เป็นคีย์เวิร์ดคำศัพท์</span></p>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-pen-nib text-indigo-500 mt-1"></i> <span><b>Drafting:</b> สมาชิกในกลุ่มช่วยกันเขียนบทข่าว 5-6 ประโยค โดยบังคับให้ต้องมีโครงสร้าง Passive Voice อย่างน้อย 3 ประโยคเพื่อบรรยายสิ่งที่เกิดขึ้น</span></p>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-video text-red-500 mt-1 icon-dance"></i> <span><b>Action!:</b> ตัวแทนกลุ่มออกมาสวมบทบาทเป็น "ผู้ประกาศข่าวภาคสนาม" รายงานข่าวหน้าชั้นเรียนแบบสดๆ สนุกสนาน</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Step 5 (Blue/Purple) -->
+                         <div class="relative pl-12">
+                            <div class="absolute -left-1 top-0 bg-gradient-to-br from-blue-500 to-purple-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl shadow-[0_0_15px_rgba(59,130,246,0.6)] icon-dance border-4 border-white z-10">5</div>
+                            <div class="bg-blue-50 rounded-xl p-5 border-2 border-blue-200 shadow-sm hover:shadow-md transition">
+                                <h4 class="font-bold text-blue-900 font-prompt text-xl mb-2 flex items-center justify-between">
+                                    <span>ขั้นสรุปและประเมินผล (Wrap-up)</span>
+                                    <span class="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-bold tracking-widest shadow-inner"><i class="fa-regular fa-clock mr-1"></i> 20 นาที</span>
+                                </h4>
+                                <div class="mt-2 text-gray-700 text-base space-y-3 font-medium">
+                                    <span class="inline-block bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-4 py-1.5 rounded-lg font-bold mb-2 shadow-md uppercase tracking-wide text-sm"><i class="fa-solid fa-chart-pie mr-2"></i> Peer Feedback & Assessment</span>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-thumbs-up text-blue-500 mt-1"></i> <span><b>Feedback:</b> เพื่อนในห้องและครูร่วมกันโหวต "ทีมข่าวที่ใช้ไวยากรณ์ได้แม่นยำและรายงานได้มันส์ที่สุด"</span></p>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-clipboard-list text-purple-500 mt-1"></i> <span><b>Summary:</b> ครูสรุปย้ำโครงสร้างและข้อควรระวัง (เช่น ลืมเปลี่ยน Verb เป็นช่อง 3) อีกครั้ง</span></p>
+                                    <p class="flex items-start gap-2"><i class="fa-solid fa-door-open text-green-600 mt-1"></i> <span><b>Exit Ticket:</b> นักเรียนทำแบบทดสอบเดี่ยวผ่านแอพ Wordwall (5 ข้อ) เพื่อเก็บคะแนนรายบุคคลก่อนหมดคาบ</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Post Lesson Reflection -->
+        <section class="mt-10 bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(34,197,94,0.2)] border-4 border-green-300 break-inside-avoid relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10 text-green-500 transform rotate-12"><i class="fa-solid fa-clipboard-check text-9xl"></i></div>
+            <h3 class="font-extrabold text-2xl text-green-800 mb-6 font-prompt flex items-center bg-green-50 p-3 rounded-xl border border-green-200 inline-flex">
+                <i class="fa-solid fa-clipboard-check text-green-500 mr-3 drop-shadow-sm icon-dance text-3xl"></i> บันทึกหลังการจัดการเรียนรู้ (Teacher's Log)
+            </h3>
+            
+            <form id="reflectionForm" class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+                <input type="hidden" name="teacher" value="นายธรรมธัช ธรรมราช">
+                <input type="hidden" name="subject" value="ภาษาอังกฤษพื้นฐาน">
+                <input type="hidden" name="date" id="currentDate">
+
+                <div class="space-y-3">
+                    <label class="block text-base font-bold text-gray-800"><i class="fa-solid fa-chart-line text-green-500 mr-2"></i> 1. ผลสัมฤทธิ์ทางการเรียน (ผ่าน/ไม่ผ่าน)</label>
+                    <textarea name="result" id="result" class="w-full p-4 border-2 border-green-200 rounded-xl focus:ring-4 focus:ring-green-300 focus:border-green-400 focus:outline-none h-36 resize-none bg-green-50/50 shadow-inner text-base font-medium" placeholder="เช่น นักเรียนสามารถแต่งและพูดประโยค Passive Voice ผ่านเกณฑ์ 38 คน ไม่ผ่าน 2 คน..."></textarea>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block text-base font-bold text-gray-800"><i class="fa-solid fa-triangle-exclamation text-yellow-500 mr-2"></i> 2. ปัญหาและอุปสรรค</label>
+                    <textarea name="problems" id="problems" class="w-full p-4 border-2 border-yellow-200 rounded-xl focus:ring-4 focus:ring-yellow-300 focus:border-yellow-400 focus:outline-none h-36 resize-none bg-yellow-50/50 shadow-inner text-base font-medium" placeholder="เช่น นักเรียนบางส่วนจำกริยา 3 ช่อง (Irregular Verbs) ไม่ได้..."></textarea>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block text-base font-bold text-gray-800"><i class="fa-solid fa-lightbulb text-orange-500 mr-2 icon-dance"></i> 3. ข้อเสนอแนะ / แนวทางแก้ไข</label>
+                    <textarea name="suggestions" id="suggestions" class="w-full p-4 border-2 border-orange-200 rounded-xl focus:ring-4 focus:ring-orange-300 focus:border-orange-400 focus:outline-none h-36 resize-none bg-orange-50/50 shadow-inner text-base font-medium" placeholder="เช่น ให้เกมทบทวนกริยา 3 ช่องก่อนเริ่มบทเรียนในคาบถัดไป..."></textarea>
+                </div>
+
+                <div class="space-y-3 flex flex-col justify-end">
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-100 p-5 rounded-xl border-2 border-green-200 text-sm text-green-800 mb-2 shadow-sm font-bold flex items-center">
+                        <i class="fa-solid fa-database text-2xl mr-3 text-green-600 icon-dance"></i> ข้อมูลจะถูกบันทึกอัตโนมัติไปยัง Google Sheets (Sheet 1)
+                    </div>
+                    <button type="button" onclick="submitToSheet()" class="w-full bg-rainbow-dance hover:opacity-90 text-white font-black py-4 rounded-xl shadow-[0_5px_15px_rgba(0,0,0,0.2)] transition transform hover:scale-[1.03] active:scale-95 flex items-center justify-center gap-3 text-lg border-2 border-white">
+                        <i class="fa-solid fa-paper-plane text-2xl"></i> ส่งข้อมูลเข้าระบบ
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Section 2: Supervision Log -->
+        <section class="mt-10 bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(168,85,247,0.2)] border-4 border-purple-300 break-inside-avoid mb-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10 text-purple-600 transform -rotate-12"><i class="fa-solid fa-user-check text-9xl"></i></div>
+            <h3 class="font-extrabold text-2xl text-purple-900 mb-6 font-prompt flex items-center bg-purple-50 p-3 rounded-xl border border-purple-200 inline-flex">
+                <i class="fa-solid fa-user-check text-purple-600 mr-3 drop-shadow-sm icon-dance text-3xl"></i> บันทึกและข้อเสนอแนะจากผู้นิเทศ (Supervision Log)
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                <!-- Form Input Area -->
+                <div class="md:col-span-2 space-y-5 bg-white p-6 rounded-2xl border-2 border-purple-100 shadow-lg">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">ชื่อผู้นิเทศการสอน</label>
+                        <input type="text" id="supervisorName" class="w-full p-4 border-2 border-purple-200 rounded-xl focus:ring-4 focus:ring-purple-300 focus:outline-none bg-purple-50/30 shadow-inner font-medium text-lg text-purple-900" placeholder="ระบุชื่อ-นามสกุล">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">ตำแหน่ง</label>
+                            <input type="text" id="supervisorPosition" class="w-full p-4 border-2 border-purple-200 rounded-xl focus:ring-4 focus:ring-purple-300 focus:outline-none bg-purple-50/30 shadow-inner font-medium text-purple-900" placeholder="เช่น ผู้อำนวยการ / หัวหน้ากลุ่มสาระฯ">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">วิทยฐานะ</label>
+                            <input type="text" id="supervisorLevel" class="w-full p-4 border-2 border-purple-200 rounded-xl focus:ring-4 focus:ring-purple-300 focus:outline-none bg-purple-50/30 shadow-inner font-medium text-purple-900" placeholder="เช่น ชำนาญการพิเศษ / เชี่ยวชาญ">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">ข้อคิดเห็น / ข้อเสนอแนะเพิ่มเติม</label>
+                        <textarea id="supervisorComment" class="w-full p-4 border-2 border-purple-200 rounded-xl focus:ring-4 focus:ring-purple-300 focus:outline-none h-32 resize-none bg-purple-50/30 shadow-inner font-medium text-purple-900 text-lg" placeholder="ระบุข้อเสนอแนะสำหรับการปรับปรุงแผนการสอน..."></textarea>
+                    </div>
+                    <button type="button" onclick="submitSupervision()" class="w-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-black py-4 px-6 rounded-xl shadow-[0_5px_15px_rgba(168,85,247,0.4)] transition transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 text-lg border-2 border-purple-200">
+                        <i class="fa-solid fa-save text-2xl icon-dance"></i> บันทึกผลการนิเทศ
+                    </button>
+                    <p class="text-xs text-purple-500 mt-2 font-bold text-center bg-purple-50 p-2 rounded-lg">* ข้อมูลจะถูกส่งไปเก็บรักษาอย่างปลอดภัยใน Google Sheets (Sheet 2)</p>
+                </div>
+
+                <!-- Summary & Fetch Area -->
+                <div class="md:col-span-1 bg-gradient-to-br from-indigo-900 to-purple-900 p-6 rounded-2xl border-4 border-purple-300 flex flex-col shadow-2xl relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30"></div>
+                    <h4 class="font-black text-white text-xl mb-4 border-b-2 border-purple-500 pb-3 flex items-center relative z-10 drop-shadow-md">
+                        <i class="fa-solid fa-star text-yellow-400 mr-2 icon-dance"></i> สรุปผลการนิเทศ
+                    </h4>
+                    <div id="supervisionSummaryArea" class="flex-1 overflow-y-auto max-h-80 text-sm space-y-3 mb-4 relative z-10 pr-2 custom-scrollbar">
+                        <p class="text-purple-300 italic text-center mt-8 font-medium animate-pulse">กำลังโหลดข้อมูลดวงดาว...</p>
+                    </div>
+                    <button type="button" onclick="fetchSupervisionSummary()" class="w-full bg-white text-purple-900 hover:bg-yellow-300 hover:text-purple-900 font-black py-3 rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.4)] transition transform hover:scale-105 active:scale-95 text-base relative z-10 border-2 border-purple-400">
+                        <i class="fa-solid fa-sync mr-2"></i> ดึงข้อมูลล่าสุด
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Script for Logic -->
+    <script>
+        // Set Current Date
+        document.getElementById('currentDate').value = new Date().toLocaleDateString('th-TH');
+
+        // Config Variables
+        const HARDCODED_URL = 'https://script.google.com/macros/s/AKfycbzd3qAbJw3Dbv6OE2tHPDqikTjt9DH2wtBZUEptjEefAkml4qogV5tlKHG0tTe0c2_5/exec';
+        
+        let REFLECTION_SCRIPT_URL = HARDCODED_URL;
+        let SUPERVISION_SCRIPT_URL = HARDCODED_URL;
+
+        // --- Logic บันทึกหลังสอน ---
+        function submitToSheet() {
+            const result = document.getElementById('result').value;
+            const problems = document.getElementById('problems').value;
+            const suggestions = document.getElementById('suggestions').value;
+
+            if(!REFLECTION_SCRIPT_URL) {
+                Swal.fire('แจ้งเตือน', 'กรุณาตั้งค่า URL สำหรับบันทึกหลังสอนก่อนครับ', 'warning');
+                return;
+            }
+
+            Swal.fire({ title: 'กำลังบันทึก...', background: '#fff', color: '#8000ff', didOpen: () => Swal.showLoading() });
+
+            const formData = new FormData();
+            formData.append('type', 'reflection');
+            formData.append('teacher', 'นายธรรมธัช ธรรมราช');
+            formData.append('subject', 'ภาษาอังกฤษพื้นฐาน');
+            formData.append('date', new Date().toLocaleDateString('th-TH'));
+            formData.append('result', result);
+            formData.append('problems', problems);
+            formData.append('suggestions', suggestions);
+
+            const urlEncoded = new URLSearchParams(formData).toString();
+
+            fetch(REFLECTION_SCRIPT_URL, { 
+                method: 'POST', 
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: urlEncoded 
+            })
+            .then(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'เริ่ดมาก!',
+                    text: 'บันทึกหลังสอนเรียบร้อยแล้ว 🌈',
+                    confirmButtonColor: '#a855f7'
+                });
+                document.getElementById('result').value = '';
+                document.getElementById('problems').value = '';
+                document.getElementById('suggestions').value = '';
+            })
+            .catch(err => Swal.fire('Error', 'เกิดข้อผิดพลาดในการส่งข้อมูล', 'error'));
+        }
+
+        // --- Logic การนิเทศ ---
+        function submitSupervision() {
+            const name = document.getElementById('supervisorName').value;
+            const position = document.getElementById('supervisorPosition').value;
+            const level = document.getElementById('supervisorLevel').value;
+            const comment = document.getElementById('supervisorComment').value;
+
+            if(!SUPERVISION_SCRIPT_URL) {
+                Swal.fire('แจ้งเตือน', 'กรุณาตั้งค่า URL สำหรับการนิเทศก่อนครับ', 'warning');
+                return;
+            }
+            if(!name || !comment) {
+                Swal.fire('แจ้งเตือน', 'กรุณากรอกชื่อผู้นิเทศและข้อเสนอแนะให้ครบถ้วน', 'warning');
+                return;
+            }
+
+            Swal.fire({ title: 'กำลังส่งข้อมูล...', didOpen: () => Swal.showLoading() });
+
+            const formData = new FormData();
+            formData.append('type', 'supervision');
+            formData.append('supervisor', name);
+            formData.append('position', position); 
+            formData.append('level', level);       
+            formData.append('comment', comment);
+            formData.append('date', new Date().toLocaleDateString('th-TH'));
+
+            const urlEncoded = new URLSearchParams(formData).toString();
+
+            fetch(SUPERVISION_SCRIPT_URL, { 
+                method: 'POST', 
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: urlEncoded 
+            })
+            .then(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'ปังสุดๆ!',
+                    text: 'บันทึกผลการนิเทศเรียบร้อยแล้ว ✨',
+                    confirmButtonColor: '#ec4899'
+                });
+                document.getElementById('supervisorName').value = '';
+                document.getElementById('supervisorPosition').value = '';
+                document.getElementById('supervisorLevel').value = '';
+                document.getElementById('supervisorComment').value = '';
+                
+                setTimeout(() => fetchSupervisionSummary(false), 1500);
+            })
+            .catch(err => Swal.fire('Error', 'เกิดข้อผิดพลาดในการส่งข้อมูล', 'error'));
+        }
+
+        // --- Logic ดึงสรุปผล ---
+        function fetchSupervisionSummary(showLoading = true) {
+            if(!SUPERVISION_SCRIPT_URL) {
+                if(showLoading) {
+                    Swal.fire('แจ้งเตือน', 'กรุณาตั้งค่า URL สำหรับการนิเทศก่อน', 'warning');
+                }
+                return;
+            }
+
+            const fetchData = () => {
+                fetch(SUPERVISION_SCRIPT_URL)
+                    .then(response => response.json())
+                    .then(data => {
+                        const area = document.getElementById('supervisionSummaryArea');
+                        if (data && data.length > 0) {
+                            area.innerHTML = ''; 
+                            data.forEach(item => {
+                                const dateObj = new Date(item.timestamp);
+                                const dateStr = isNaN(dateObj) ? item.date : dateObj.toLocaleDateString('th-TH');
+                                
+                                let positionText = item.position ? item.position : '';
+                                let levelText = item.level ? item.level : '';
+                                let detailText = [positionText, levelText].filter(Boolean).join(' | ');
+
+                                area.innerHTML += `
+                                    <div class="bg-white/10 p-4 rounded-xl border border-white/20 shadow-lg text-xs mb-3 relative overflow-hidden backdrop-blur-md hover:bg-white/20 transition duration-300">
+                                        <div class="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-pink-500 to-yellow-500"></div>
+                                        <p class="font-black text-yellow-300 text-base drop-shadow-md ml-1"><i class="fa-solid fa-crown mr-1"></i> ${item.supervisor}</p>
+                                        ${detailText ? `<p class="text-xs text-purple-200 mb-2 mt-1 ml-1 font-medium">${detailText}</p>` : ''}
+                                        <p class="text-white mt-2 leading-relaxed font-medium bg-black/20 p-2 rounded-lg ml-1">"${item.comment}"</p>
+                                        <div class="mt-3 text-right">
+                                            <span class="text-purple-200 font-bold text-[10px] bg-purple-900/50 border border-purple-500/50 px-2 py-1 rounded-full"><i class="fa-regular fa-clock mr-1"></i>${dateStr}</span>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                        } else {
+                            area.innerHTML = '<p class="text-purple-300 italic text-center mt-8 font-medium">ยังไม่มีข้อมูลการนิเทศ</p>';
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Fetch error:', err);
+                        const area = document.getElementById('supervisionSummaryArea');
+                        area.innerHTML = '<p class="text-pink-400 italic text-center mt-8 font-medium">ไม่สามารถเชื่อมต่อข้อมูลได้</p>';
+                    });
+            };
+
+            if(showLoading) {
+                Swal.fire({ title: 'กำลังดึงข้อมูลดวงดาว...', timer: 1000, didOpen: () => Swal.showLoading() }).then(() => {
+                    fetchData();
+                });
+            } else {
+                fetchData();
+            }
+        }
+
+        // --- Rainbow Rain Logic ---
+        function createRain() {
+            const rainContainer = document.getElementById('rainbow-rain-container');
+            const colors = ['#ff0000', '#ff8000', '#ffff00', '#00ff00', '#00ffff', '#0000ff', '#8000ff', '#ff0080'];
+            
+            // Generate raindrops
+            for (let i = 0; i < 70; i++) {
+                let drop = document.createElement('div');
+                drop.classList.add('rainbow-drop');
+                
+                // Randomize properties
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.height = (Math.random() * 30 + 20) + 'px';
+                drop.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                drop.style.opacity = Math.random() * 0.4 + 0.2;
+                
+                // Animation settings
+                let duration = Math.random() * 1.5 + 1.0;
+                let delay = Math.random() * 2;
+                drop.style.animation = `fall ${duration}s linear infinite ${delay}s`;
+                drop.style.boxShadow = `0 0 10px ${drop.style.backgroundColor}, 0 0 20px ${drop.style.backgroundColor}`;
+                
+                rainContainer.appendChild(drop);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                fetchSupervisionSummary(false); 
+            }, 500);
+            
+            // Start the rain
+            createRain();
+        });
+    </script>
+</body>
+</html>
